@@ -88,14 +88,12 @@ $$
 3. **Stage 2 — Dynamic Deadband Gating:**
    To filter out involuntary micro-saccades and physiological tremors ($\theta_{deadband} = 6.0^\circ$):
 
-$$
-f_{\text{deadband}}(\Delta\theta) = \left\{
-\begin{array}{ll}
+```math
+f_{\text{deadband}}(\Delta\theta) = \begin{cases}
 0.0, & \text{if } |\Delta\theta| < 6.0^\circ \\
 \Delta\theta, & \text{if } |\Delta\theta| \ge 6.0^\circ
-\end{array}
-\right.
-$$
+\end{cases}
+```
 
 4. **Stage 3 — Temporal Dwell-Time Integration:**
    Let $t_0$ denote the timestamp when $|\Delta\theta| \ge 14.0^\circ$. At time $t$:
@@ -104,14 +102,12 @@ $$
 \Delta t = t - t_0
 $$
 
-$$
-\text{Progress}(t) = \left\{
-\begin{array}{ll}
+```math
+\text{Progress}(t) = \begin{cases}
 \min\left(1.0, \frac{\Delta t}{0.35}\right), & \text{if } |\Delta\theta| \ge 14.0^\circ \text{ continuously} \\
 0.0, & \text{if } |\Delta\theta| < 14.0^\circ \text{ (Instant Abort)}
-\end{array}
-\right.
-$$
+\end{cases}
+```
 
 5. **Stage 4 — Hysteresis Refractory Lock:**
    Upon trigger event ($\Delta t \ge 0.35\text{ s}$), the system enters a cooldown lockout of $\tau = 600\text{ ms}$. No subsequent trigger may register until the cooldown has elapsed and the operator returns within the neutral threshold.
@@ -258,14 +254,12 @@ $$
 3. **第二階段 — 動態死區濾波：**
    消除人體微小生理震顫與視線微動（$\theta_{deadband} = 6.0^\circ$）：
 
-$$
-f_{\text{deadband}}(\Delta\theta) = \left\{
-\begin{array}{ll}
+```math
+f_{\text{deadband}}(\Delta\theta) = \begin{cases}
 0.0, & \text{if } |\Delta\theta| < 6.0^\circ \\
 \Delta\theta, & \text{if } |\Delta\theta| \ge 6.0^\circ
-\end{array}
-\right.
-$$
+\end{cases}
+```
 
 4. **第三階段 — 時序停留整合與即時中斷：**
    設 $t_0$ 為進入 $|\Delta\theta| \ge 14.0^\circ$ 門檻之時間戳，當前時間為 $t$：
@@ -274,14 +268,12 @@ $$
 \Delta t = t - t_0
 $$
 
-$$
-\text{Progress}(t) = \left\{
-\begin{array}{ll}
+```math
+\text{Progress}(t) = \begin{cases}
 \min\left(1.0, \frac{\Delta t}{0.35}\right), & \text{if } |\Delta\theta| \ge 14.0^\circ \text{ 持續維持} \\
 0.0, & \text{if } |\Delta\theta| < 14.0^\circ \text{ (過早折返立即中斷)}
-\end{array}
-\right.
-$$
+\end{cases}
+```
 
 5. **第四階段 — 遲滯冷卻鎖定：**
    觸發動作後進入 $\tau = 600\text{ ms}$ 的不應期鎖定（Refractory Lock）。在此期間系統鎖定判定，且操作者必須將頭部回正至死區內，始能解除鎖定並重新武裝（Re-arm）。
